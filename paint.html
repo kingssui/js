@@ -1,0 +1,197 @@
+c<head>
+  <style>
+    canvas {
+      border: 2px solid gray;
+box-shadow: inset 0 0 10px #000000;
+    }
+    button{
+      border-radius: 50%;
+width: 40px;
+height: 40px;
+margin: 20px;
+    }
+    #blue{
+      background-color: blue;
+    }
+    #red{
+      background-color: red;
+    }
+    #yellow{
+      background-color: yellow;
+    }
+    #green{
+      background-color: green;
+    }
+    #orange{
+      background-color: orange;
+    }
+    #black{
+      background-color: black;
+    }
+    #white{
+      background-color: white;
+    }
+    #pink{
+      background-color: pink;
+    }
+    #purple{
+      background-color: purple;
+    }
+    #brown{
+      background-color: brown;
+    }
+    #gray{
+      background-color: gray;
+    }
+    #cyan{
+      background-color: cyan;
+    }
+    body{
+      text-align: center;
+      background-color: aqua;
+    }
+  </style>
+</head>
+
+<body >
+  <h1>
+    my paint app
+  </h1>
+  <button id="blue"></button>
+  <button id="red"></button>
+  <button id="yellow"></button>
+  <button id="green"></button>
+  <button id="orange"></button>
+  <button id="black"></button>
+  <button id="white"></button>
+  
+  <button id="pink"></button>
+  <button id="purple"></button>
+  <button id="brown"></button>
+  <button id="gray"></button>
+  <button id="cyan"></button>
+  <br><br>
+  <input type="number" placeholder="Enter brush size" id=size></input>
+  <br><br>
+  <button id="clear"></button>
+  <br>
+  <canvas id="my canvas" width=400 height=400> </canvas>
+  <script>
+    let mycanvas = document.getElementById("my canvas")
+    let pen = mycanvas.getContext("2d")
+    let isDrawing = false
+    mycanvas.addEventListener("mousedown", triggerdown)
+    mycanvas.addEventListener("mousemove", triggermove)
+    mycanvas.addEventListener("mouseup", triggerup)
+    mycanvas.addEventListener("touchstart", triggertouchstart)
+    mycanvas.addEventListener("touchmove", triggertouchmove)
+    mycanvas.addEventListener("touchend", triggerend)
+    function triggerend(info) {
+      console.log("touch end")
+      isDrawing = false
+    }
+    function triggertouchmove(info) {
+      console.log("touch move")
+      if (isDrawing == true) {
+        pen.lineTo(info.touches[0].clientX-mycanvas.getBoundingClientRect().left, info.touches[0].clientY-mycanvas.getBoundingClientRect().top)
+        pen.stroke()
+      }
+    }
+    function triggertouchstart(info) {
+      console.log("touch start")
+      pen.moveTo(info.touches[0].clientX-mycanvas.getBoundingClientRect().left, info.touches[0].clientY-mycanvas.getBoundingClientRect().top)
+      pen.beginPath()
+      isDrawing = true
+    }
+    function triggerup(info) {
+      console.log("mouse up")
+      isDrawing = false
+    }
+    function triggerdown(info) {
+      console.log("somebody")
+      pen.moveTo(info.offsetX, info.offsetY)
+      pen.beginPath()
+      isDrawing = true
+    }
+    function triggermove(info) {
+      console.log("mouse mova")
+      if (isDrawing == true) {
+
+
+        pen.lineTo(info.offsetX, info.offsetY)
+        pen.stroke()
+      }
+    }
+    let blue = document.getElementById("blue")
+    blue.addEventListener("click", triggerblue )
+    function triggerblue() {
+      pen.strokeStyle = "blue"
+    }
+    let red = document.getElementById("red")
+    red.addEventListener("click", triggerred )  
+    function triggerred() {
+      pen.strokeStyle = "red"
+    }
+    let yellow = document.getElementById("yellow")
+    yellow.addEventListener("click", triggeryellow )
+    function triggeryellow() {
+      pen.strokeStyle = "yellow"
+    }
+    let green = document.getElementById("green")
+    green.addEventListener("click", triggergreen )
+    function triggergreen() {
+      pen.strokeStyle = "green"
+    }
+    let orange = document.getElementById("orange")
+    orange.addEventListener("click", triggerorange )
+    function triggerorange() {
+      pen.strokeStyle = "orange"
+    }
+    let black = document.getElementById("black")
+    black.addEventListener("click", triggerblack )
+    function triggerblack() {
+      pen.strokeStyle = "black"
+    }
+    let white = document.getElementById("white")
+    white.addEventListener("click", triggerwhite )
+    function triggerwhite() {
+      pen.strokeStyle = "white"
+    }
+   
+    let pink = document.getElementById("pink")
+    pink.addEventListener("click", triggerpink )
+    function triggerpink() {
+      pen.strokeStyle = "pink"
+    }
+    let purple = document.getElementById("purple")
+    purple.addEventListener("click", triggerpurple )
+    function triggerpurple() {
+      pen.strokeStyle = "purple"
+    }
+    let brown = document.getElementById("brown")
+    brown.addEventListener("click", triggerbrown )
+    function triggerbrown() {
+      pen.strokeStyle = "brown"
+    }
+    let gray = document.getElementById("gray")
+    gray.addEventListener("click", triggergray )
+    function triggergray() {
+      pen.strokeStyle = "gray"
+    }
+    let cyan = document.getElementById("cyan")
+    cyan.addEventListener("click", triggercyan )
+    function triggercyan() {
+      pen.strokeStyle = "cyan"
+    }
+    let clear = document.getElementById("clear")
+    clear.addEventListener("click", triggerclear )
+    function triggerclear() {
+      pen.clearRect(0, 0, mycanvas.width, mycanvas.height)
+    }
+    let size = document.getElementById("size")
+    size.addEventListener("input", triggersize)
+    function triggersize() {
+      pen.lineWidth = size.value
+    }
+  </script>
+</body>

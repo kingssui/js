@@ -1,0 +1,99 @@
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body class="d-flex flex-column min-vh-100 align-items-center justify-content-center">
+   <h1>my to do app</h1>
+   <h1> My To-Do List</h1>
+   <p> stay on top of it, one task at a time</p>
+   <div>
+      0 of 0 tasks completed
+   </div>
+   <br>
+   <input type="text" id="input" placeholder="what do you need to do">
+   <br>
+   <div>
+   <button id="add" class="btn btn-dark">Add</button>
+   
+   <button id="Active" class="btn btn-dark">Active</button>
+   <button id="done" class="btn btn-dark">Done</button>
+  </div> 
+   <div id="task-list"></div>
+   <script>
+      let add = document.getElementById("add")
+      let input = document.getElementById("input")
+      let div = document.getElementById("task-list")
+      let active = document.getElementById("Active")
+      let done = document.getElementById("done")
+      let alltask = []
+if (localStorage.getItem("alltask") != null) {
+   alltask = JSON.parse(localStorage.getItem("alltask"))
+   showtask()
+}
+active.addEventListener("click", showactivetask)
+function showactivetask() {
+   div.innerHTML = ""
+   for (let number = 0; number < alltask.length; number += 1) {
+      if (alltask[number].completed == false) {
+         div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input class="form-check-input" id='${number}' type='checkbox'><p class="form-check-label">` + alltask[number].name + `</p></div>`)
+         let checkbox1 = document.getElementById(`${number}`)
+         checkbox1.addEventListener("click", mark.bind(null, number))
+      }
+   }
+}
+done.addEventListener("click", showdonetask)
+function showdonetask() {
+   div.innerHTML = ""
+   for (let number = 0; number < alltask.length; number += 1) {
+      if (alltask[number].completed == true) {
+         div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input class="form-check-input" id='${number}' type='checkbox' checked><p class="form-check-label" style='text-decoration: line-through;'>` + alltask[number].name + "</p></div>")
+         let checkbox = document.getElementById(`${number}`)
+         checkbox.addEventListener("click", unmark.bind(null, number))
+      }
+   }
+}
+      add.addEventListener("click", triggerclick)
+      function triggerclick(info) {
+         console.log("button clicked")
+         console.log(input.value)
+         let mytask = {
+            name: input.value,
+            completed: false
+
+         }
+
+         alltask.push(mytask)
+         localStorage.setItem("alltask", JSON.stringify(alltask))
+         console.log(alltask)
+         showtask()
+      }
+      function unmark(tasknumber) {
+         console.log(tasknumber)
+         alltask[tasknumber].completed = false
+         localStorage.setItem("alltask", JSON.stringify(alltask))
+         showtask()
+      }
+      function mark(tasknumber) {
+         alltask[tasknumber].completed = true
+         localStorage.setItem("alltask", JSON.stringify(alltask))
+         showtask()
+      }
+      function showtask() {
+         div.innerHTML = ""
+         for (let number = 0; number < alltask.length; number += 1) {
+            if (alltask[number].completed == true) {
+               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input class="form-check-input" id='${number}' type='checkbox' checked><p class="form-check-label" style='text-decoration: line-through;'>` + alltask[number].name + "</p></div>")
+               let checkbox = document.getElementById(`${number}`)
+               checkbox.addEventListener("click", unmark.bind(null, number))
+            }
+            else if (alltask[number].completed == false) {
+               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input id='${number}' type='checkbox'><p>` + alltask[number].name + `</p></div>`)
+               let checkbox1 = document.getElementById(`${number}`)
+               checkbox1.addEventListener("click", mark.bind(null, number))
+
+            }
+
+         }
+      }
+   </script>
+</body>
