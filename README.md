@@ -12,12 +12,12 @@
       <sub><b>Paint app made using Javascript</b></sub>
     </td>
     <td align="center">
-      <img src="quiz.png" width="300px;" alt="Description 2"/><br />
-      <sub><b>Quiz app made using Javascript</b></sub>
+      <img src="todoapp.png" width="300px;" alt="Description 2"/><br />
+      <sub><b>todoapp app made using Javascript</b></sub>
     </td>
     <td align="center">
-      <img src="pet.png" width="300px;" alt="Description 2"/><br />
-      <sub><b>Petsimulator app made using Javascript</b></sub>
+      <img src="workout.png" width="300px;" alt="Description 2"/><br />
+      <sub><b>workapp app made using Javascript</b></sub>
     </td>
   </tr>
 </table>
