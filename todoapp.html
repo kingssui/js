@@ -2,7 +2,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 
-<body class="d-flex flex-column min-vh-100 align-items-center justify-content-center">
+<body class="d-flex flex-column min-vh-100 align-items-center justify-content-center ">
    <h1>my to do app</h1>
    <h1> My To-Do List</h1>
    <p> stay on top of it, one task at a time</p>
@@ -82,12 +82,12 @@ function showdonetask() {
          div.innerHTML = ""
          for (let number = 0; number < alltask.length; number += 1) {
             if (alltask[number].completed == true) {
-               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input class="form-check-input" id='${number}' type='checkbox' checked><p class="form-check-label" style='text-decoration: line-through;'>` + alltask[number].name + "</p></div>")
+               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input class="form-check-input" id='${number}' type='checkbox' checked><p class="p-0 mb-0 ms-2form-check-label" style='text-decoration: line-through;'>` + alltask[number].name + "</p></div>")
                let checkbox = document.getElementById(`${number}`)
                checkbox.addEventListener("click", unmark.bind(null, number))
             }
             else if (alltask[number].completed == false) {
-               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input id='${number}' type='checkbox'><p>` + alltask[number].name + `</p></div>`)
+               div.insertAdjacentHTML("beforeend", `<div class="d-flex align-items-center"><input id='${number}' type='checkbox'><p class="p-0 mb-0 ms-2">` + alltask[number].name + `</p></div>`)
                let checkbox1 = document.getElementById(`${number}`)
                checkbox1.addEventListener("click", mark.bind(null, number))
 

@@ -4,7 +4,7 @@ function name() {
 } 
 name()
 name()
-function add(a,b){
+function add(a,b){// arguments
     console.log(a+b)
 }
-add(5,5)
+add(5,5,)
