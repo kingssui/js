@@ -1,8 +1,8 @@
-## TO see my quiz app
+## TO see mytodoapp
 [todoapp](https://mytodoapp.oneapp.dev/)
 ## TO see my paint app
 [paint app](https://mypaintapp.oneapp.dev/)
-## TO see my pet app
+## to see my workoutapp
 [workoutapp](https://myworkoout.oneapp.dev/)
 
 <table style="width: 100%;">
